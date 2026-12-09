@@ -22,6 +22,19 @@
         }
         Test2();
         echo "This is the value of y outside the function: " .$y. "<br>";
+    
+        echo "<h1>Static scope</h1>";
+
+        function Test3(){
+            static $z= 0;
+            echo "This is the value of z inside the function: " .$z. "<br>";
+            $z++;
+        }       
+        Test3();
+        echo "<br>";
+        Test3();
+        echo "<br>";
+        Test3(); 
     ?>
 
 </body>
