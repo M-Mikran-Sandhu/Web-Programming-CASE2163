@@ -35,6 +35,20 @@
         Test3();
         echo "<br>";
         Test3(); 
+
+        echo "<h1>Global Variables</h1>";
+
+        $a=10;
+        $b=20;
+
+        function Test4(){
+            global $a,$b;
+            $b= $a + $b;
+
+        }
+        Test4();
+        echo "The value of b is: " .$b. "<br>";
+
     ?>
 
 </body>
