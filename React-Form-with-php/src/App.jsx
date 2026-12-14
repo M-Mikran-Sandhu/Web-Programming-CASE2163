@@ -1,16 +1,39 @@
 
+import { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [message, setMessage] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    console.log("Form submitted!");
+
+    const formData = new FormData(event.target);
+
+    try {
+      const response = await fetch(
+        "http://localhost:8000/submit.php",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      setMessage(result.message);
+
+      if (result.success) {
+        event.target.reset();
+      }
+
+    } catch (error) {
+      setMessage("Something went wrong!");
+    }
   }
 
   return (
     <div className="page-container">
-
       <div className="form-card">
 
         <div className="form-header">
@@ -19,11 +42,8 @@ function App() {
           <p>Create your student account</p>
         </div>
 
-        
-        <form
-          action="http://localhost:8000/submit.php"
-          method="POST"
-        >
+        <form onSubmit={handleSubmit}>
+
           <div className="form-group">
             <label>Full Name</label>
             <input
@@ -55,17 +75,22 @@ function App() {
           </div>
 
           <button type="submit" className="submit-btn">
-            Register Student
+            Register Student →
           </button>
+
         </form>
 
+        {message && (
+          <div className="response-message">
+            {message}
+          </div>
+        )}
 
         <p className="form-footer">
           Student Registration Portal
         </p>
 
       </div>
-
     </div>
   );
 }

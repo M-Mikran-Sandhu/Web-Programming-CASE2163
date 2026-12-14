@@ -1,22 +1,43 @@
 
 <?php
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+header("Access-Control-Allow-Origin: http://localhost:5173");
+header("Access-Control-Allow-Methods: POST, OPTIONS");
+header("Access-Control-Allow-Headers: Content-Type");
 
-    $name = $_POST["name"];
-    $email = $_POST["email"];
-    $password = $_POST["password"];
+header("Content-Type: application/json");
 
-    echo "<h1>Student Information Received!</h1>";
+if ($_SERVER["REQUEST_METHOD"] === "OPTIONS") {
+    exit;
+}
 
-    echo "Name: " . htmlspecialchars($name) . "<br>";
-    echo "Email: " . htmlspecialchars($email) . "<br>";
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    echo "Password received successfully!";
+    $name = trim($_POST["name"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $password = $_POST["password"] ?? "";
+
+    if ($name === "" || $email === "" || $password === "") {
+
+        echo json_encode([
+            "success" => false,
+            "message" => "Please fill in all fields."
+        ]);
+
+        exit;
+    }
+
+    echo json_encode([
+        "success" => true,
+        "message" => "You have successfully registered, " . $name . "!"
+    ]);
 
 } else {
 
-    echo "Invalid Request";
+    echo json_encode([
+        "success" => false,
+        "message" => "Invalid request."
+    ]);
 
 }
 
