@@ -17,7 +17,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://localhost:8000/submit.php",
+        "/backend/submit.php",
         {
           method: "POST",
           body: formData,
